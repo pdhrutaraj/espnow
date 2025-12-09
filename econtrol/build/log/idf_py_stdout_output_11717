@@ -1,0 +1,87 @@
+Command: ninja flash
+[1/10] Performing build step for 'bootloader'
+[1/1] cd /home/prakash/espnow/econtrol/build/bootloader/esp-idf/esptool_py && /home/prakash/.espressif/python_env/idf5.5_py3.10_env/bin/python /home/prakash/esp-idf/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/prakash/espnow/econtrol/build/bootloader/bootloader.bin
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+[2/8] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/econtrol.c.obj
+/home/prakash/espnow/econtrol/main/econtrol.c: In function 'app_main':
+/home/prakash/espnow/econtrol/main/econtrol.c:406:24: warning: unused variable 'server' [-Wunused-variable]
+  406 |         httpd_handle_t server = start_webserver();
+      |                        ^~~~~~
+[3/8] Linking C static library esp-idf/main/libmain.a
+[4/8] Generating esp-idf/esp_system/ld/sections.ld
+[5/8] Linking CXX executable econtrol.elf
+[6/8] Generating binary image from built executable
+esptool.py v4.10.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+Generated /home/prakash/espnow/econtrol/build/econtrol.bin
+[7/8] cd /home/prakash/espnow/econtrol/build/esp-idf/esptool_py && /home/prakash/.espressif/python_env/idf5.5_py3.10_env/bin/python /home/prakash/esp-idf/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/prakash/espnow/econtrol/build/partition_table/partition-table.bin /home/prakash/espnow/econtrol/build/econtrol.bin
+econtrol.bin binary size 0xcf9b0 bytes. Smallest app partition is 0x100000 bytes. 0x30650 bytes (19%) free.
+[7/8] cd /home/prakash/esp-idf/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/prakash/esp-idf/esp-idf -D "SERIAL_TOOL=/home/prakash/.espressif/python_env/idf5.5_py3.10_env/bin/python;;/home/prakash/esp-idf/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/prakash/espnow/econtrol/build -P /home/prakash/esp-idf/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32 -p /dev/ttyUSB0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 econtrol.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.10.0
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 8c:4f:00:12:4c:dc
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x000dffff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26240 bytes to 16487...
+Writing at 0x00001000... (50 %)
+Writing at 0x000075fb... (100 %)
+Wrote 26240 bytes (16487 compressed) at 0x00001000 in 0.8 seconds (effective 255.5 kbit/s)...
+Hash of data verified.
+Compressed 850352 bytes to 530654...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001c5b9... (6 %)
+Writing at 0x000257d1... (9 %)
+Writing at 0x00030e77... (12 %)
+Writing at 0x00036701... (15 %)
+Writing at 0x0003c752... (18 %)
+Writing at 0x00042519... (21 %)
+Writing at 0x000484b0... (24 %)
+Writing at 0x0004e022... (27 %)
+Writing at 0x00054555... (30 %)
+Writing at 0x00059bad... (33 %)
+Writing at 0x0005f098... (36 %)
+Writing at 0x0006492c... (39 %)
+Writing at 0x0006a5cb... (42 %)
+Writing at 0x0006fe10... (45 %)
+Writing at 0x0007580f... (48 %)
+Writing at 0x0007b82c... (51 %)
+Writing at 0x00081021... (54 %)
+Writing at 0x00086bd8... (57 %)
+Writing at 0x0008c8a7... (60 %)
+Writing at 0x0009224d... (63 %)
+Writing at 0x00097cbd... (66 %)
+Writing at 0x0009daae... (69 %)
+Writing at 0x000a3c75... (72 %)
+Writing at 0x000a94b1... (75 %)
+Writing at 0x000b010c... (78 %)
+Writing at 0x000b9268... (81 %)
+Writing at 0x000c0421... (84 %)
+Writing at 0x000c5f58... (87 %)
+Writing at 0x000cc313... (90 %)
+Writing at 0x000d1d57... (93 %)
+Writing at 0x000d7dde... (96 %)
+Writing at 0x000dd179... (100 %)
+Wrote 850352 bytes (530654 compressed) at 0x00010000 in 14.3 seconds (effective 475.6 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 479.5 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

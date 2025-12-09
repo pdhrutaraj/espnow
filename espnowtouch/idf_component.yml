@@ -1,0 +1,18 @@
+version: "1.0.0"
+description: "LVGL + ILI9341 + XPT2046 touchscreen ESP-NOW panel"
+
+dependencies:
+  lvgl/lvgl: "^8.3.10"
+
+  # Display + Touch drivers
+  espressif/esp_lcd_ili9341: "==1.0.1"
+  espressif/esp_lcd_touch: "==1.1.0"
+
+  # Jgromes classic drivers (if you want to use them)
+  jgromes/ili9341: "*"
+  jgromes/xpt2046: "*"
+
+  # Required by ESP-IDF
+  idf:
+    version: ">=5.0"
+

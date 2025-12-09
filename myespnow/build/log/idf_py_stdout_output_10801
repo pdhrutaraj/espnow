@@ -1,0 +1,6 @@
+Command: ninja all
+[1/4] cd /home/prakash/espnow/myespnow/build/esp-idf/esptool_py && /home/prakash/.espressif/python_env/idf5.5_py3.10_env/bin/python /home/prakash/esp-idf/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/prakash/espnow/myespnow/build/partition_table/partition-table.bin /home/prakash/espnow/myespnow/build/myespnow.bin
+myespnow.bin binary size 0xb3830 bytes. Smallest app partition is 0x100000 bytes. 0x4c7d0 bytes (30%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /home/prakash/espnow/myespnow/build/bootloader/esp-idf/esptool_py && /home/prakash/.espressif/python_env/idf5.5_py3.10_env/bin/python /home/prakash/esp-idf/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/prakash/espnow/myespnow/build/bootloader/bootloader.bin
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.

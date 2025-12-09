@@ -1,0 +1,11 @@
+version: 1.0.0
+description: ILI9341 LVGL Hello World
+
+dependencies:
+  lvgl/lvgl: ^9.1.0
+  espressif/esp_lcd_ili9341: 1.0.1
+
+  idf:
+    version: '>=5.0'
+
+  espressif/esp_lcd_touch: ^1.1.0

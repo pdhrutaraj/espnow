@@ -1,0 +1,2 @@
+source /home/prakash/espnow/espnowtouch/build/bootloader/gdbinit/symbols
+source /home/prakash/espnow/espnowtouch/build/bootloader/gdbinit/connect
